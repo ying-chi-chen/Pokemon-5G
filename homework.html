@@ -94,7 +94,7 @@ input[type=date]{border:1px solid #cbd7d8;background:#fff;border-radius:9px;padd
     return {choice:'其他／自訂',detail:name||''};
   }
   function updateHomeworkDisplay(){
-    $('homework').value=currentData.tasks.map((t,i)=>t.name?((i+1)+'. '+t.name):'').filter(Boolean).join('\\n');
+    $('homework').value=currentData.tasks.map((t,i)=>t.name?((i+1)+'. '+t.name):'').filter(Boolean).join('\n');
     currentData.homework=$('homework').value;
   }
   function renderTasks(){

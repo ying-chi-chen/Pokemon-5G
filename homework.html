@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d32">
+<title>五己班｜作業繳交管理</title>
+<style>
+:root{font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#23384a;background:#eef2ef}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}
+.topbar{max-width:1600px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.brand .ball{font-size:28px}.brand h1{font-size:clamp(18px,2vw,25px);margin:0;color:#173b63}.back{color:#285d7d;text-decoration:none;font-weight:800;background:#fff;border:1px solid #d5dfdf;border-radius:10px;padding:9px 13px}
+.datebar{max-width:1600px;margin:0 auto 12px;padding:0 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.date-label{font-size:clamp(16px,2vw,22px);font-weight:950;color:#24455a;margin-right:auto}
+button,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:9px 13px;font-weight:850;cursor:pointer}
+.date-btn{background:#fff;border:1px solid #cbd7d8;color:#35556b}.date-btn.primary{background:#245f86;color:#fff;border-color:#245f86}
+input[type=date]{border:1px solid #cbd7d8;background:#fff;border-radius:9px;padding:8px 10px;color:#35556b}
+.layout{max-width:1600px;margin:auto;padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.board{background:#173d32;color:#f4ebcb;border:9px solid #80552f;border-radius:17px;box-shadow:0 7px 18px #183b3020;padding:clamp(15px,2vw,25px);min-height:calc(100vh - 125px);display:flex;flex-direction:column;gap:14px}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #789184;padding-bottom:12px}.board-head h2{font-size:clamp(19px,2vw,27px);margin:0;color:#f2d987}.board-date{font-weight:900;color:#f4ebcb;font-size:clamp(14px,1.5vw,19px);text-align:right}
+.board-section{display:flex;flex-direction:column;gap:8px}.board-section h3{margin:0;color:#f2d987;font-size:clamp(16px,1.6vw,21px)}
+.board textarea{width:100%;resize:vertical;min-height:145px;border:1px solid #789184;border-radius:10px;background:#214b3e;color:#fff9e8;padding:12px;line-height:1.65;font-size:clamp(14px,1.2vw,17px);outline:none}
+.board textarea:focus{border-color:#f2d987;box-shadow:0 0 0 2px #f2d98735}
+.chalk-note{margin-top:auto;text-align:right;color:#b9cdbd;font-size:12px}
+.tasks-panel{display:flex;flex-direction:column;gap:9px;min-width:0}
+.tasks-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px}
+.tasks-head h2{font-size:clamp(18px,2vw,24px);margin:0;color:#244e70}
+.legend{display:flex;gap:10px;align-items:center;color:#657987;font-size:12px;font-weight:800}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}.dot.pending{background:#dfe4e8}.dot.done{background:#278451}
+.task{background:#fff;border:1px solid #d6dfdf;border-radius:13px;padding:10px 12px;box-shadow:0 3px 9px #29485b0c;display:flex;flex-direction:column;gap:7px;min-width:0}
+.task-top{display:flex;align-items:center;gap:9px}.task-name{min-width:0;flex:1;border:0;border-bottom:1px solid #dce4e4;padding:5px 3px;background:transparent;font-weight:950;color:#244e70;font-size:clamp(14px,1.3vw,17px);outline:none}.task-name:focus{border-bottom-color:#2c7d54}
+.count{font-size:12px;white-space:nowrap;font-weight:900;color:#5e7481;background:#f0f3f4;padding:5px 8px;border-radius:20px}.count.complete{color:#17683c;background:#e5f4e9}
+.row-label{font-size:11px;font-weight:900;color:#71818b;letter-spacing:.04em}
+.number-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.num{padding:6px 2px;border-radius:7px;font-size:clamp(11px,1vw,14px);line-height:1.1;font-weight:900;min-width:0}
+.num.pending{background:#e4e8eb;color:#475762;border:1px solid #d8dfe3}
+.num.pending:hover{background:#cbd7df}
+.num.done{background:#278451;color:#fff;border:1px solid #207344}
+.num.done:hover{background:#176a3d}
+.submitted-area:empty{display:none}
+.task-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reset-one{background:transparent;color:#8a6a4c;font-size:11px;padding:3px 5px}
+.save-status{font-size:11px;color:#6c818a;text-align:right;padding:1px 3px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.board{min-height:auto}.board textarea{min-height:110px}.number-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.topbar,.datebar{padding-left:12px;padding-right:12px}.layout{padding-left:12px;padding-right:12px}.date-label{width:100%}}
+@media(min-width:761px) and (max-width:1050px){.number-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.task{padding:8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="ball">🥚</span><h1>五己班｜作業繳交管理</h1></div>
+  <a class="back" href="./index.html">⌂ 回寶可夢班級首頁</a>
+</header>
+<nav class="datebar" aria-label="日期切換">
+  <div class="date-label" id="dateLabel"></div>
+  <button class="date-btn" id="prevDay">前一天</button>
+  <button class="date-btn primary" id="todayBtn">今日</button>
+  <button class="date-btn" id="tomorrowBtn">明日</button>
+  <input type="date" id="datePicker" aria-label="選擇其他日期">
+</nav>
+<main class="layout">
+  <section class="board">
+    <div class="board-head"><h2>✎ 班級電子黑板</h2><div class="board-date" id="boardDate"></div></div>
+    <div class="board-section"><h3>✎ 今日作業</h3><textarea id="homework" placeholder="輸入今天的作業內容，例如：國語習作第 45～47 頁"></textarea></div>
+    <div class="board-section"><h3>✎ 班級公告／老師提醒</h3><textarea id="notice" placeholder="輸入班級公告、活動提醒或老師叮嚀"></textarea></div>
+    <div class="chalk-note">— 五己班 · 每日學習任務 —</div>
+  </section>
+  <section class="tasks-panel">
+    <div class="tasks-head"><h2>📚 作業繳交狀況</h2><div class="legend"><span><i class="dot pending"></i>未交</span><span><i class="dot done"></i>已交</span></div></div>
+    <div id="taskList"></div>
+    <div class="save-status" id="saveStatus" aria-live="polite">資料自動儲存在目前裝置</div>
+  </section>
+</main>
+<script>
+(function(){
+  const STORAGE_KEY='pk5g_homework_daily_v1';
+  const DEFAULT_TASKS=['國語習作','數學習作','英文作業','自然學習單'];
+  const $=id=>document.getElementById(id);
+  let currentDate=localDateString(new Date());
+  let currentData=null;
+  function localDateString(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}
+  function shiftDate(value,amount){const d=new Date(value+'T12:00:00');d.setDate(d.getDate()+amount);return localDateString(d)}
+  function weekday(value){return '星期'+'日一二三四五六'[new Date(value+'T12:00:00').getDay()]}
+  function displayDate(value){const d=new Date(value+'T12:00:00');return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日　'+weekday(value)}
+  function blankData(){return {homework:'',notice:'',tasks:DEFAULT_TASKS.map(name=>({name,submitted:[]}))}}
+  function readAll(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(e){return {}}}
+  function saveCurrent(){if(!currentData)return;const all=readAll();all[currentDate]=currentData;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(all));$('saveStatus').textContent='✓ '+currentDate+' 的資料已儲存於此裝置'}catch(e){$('saveStatus').textContent='無法儲存：裝置儲存空間不足'}}
+  function loadDate(value){saveCurrent();currentDate=value;const all=readAll();const saved=all[value];currentData=saved&&Array.isArray(saved.tasks)?saved:blankData();while(currentData.tasks.length<4)currentData.tasks.push({name:DEFAULT_TASKS[currentData.tasks.length],submitted:[]});currentData.tasks=currentData.tasks.slice(0,4).map((t,i)=>({name:typeof t.name==='string'?t.name:DEFAULT_TASKS[i],submitted:Array.isArray(t.submitted)?t.submitted.filter(n=>Number(n)>=1&&Number(n)<=24):[]}));$('datePicker').value=value;$('dateLabel').textContent=displayDate(value);$('boardDate').textContent=displayDate(value);$('homework').value=currentData.homework||'';$('notice').value=currentData.notice||'';renderTasks();$('saveStatus').textContent='資料自動儲存在目前裝置'}
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function renderTasks(){const root=$('taskList');root.innerHTML='';currentData.tasks.forEach((task,index)=>{const submitted=new Set(task.submitted.map(Number));const pending=Array.from({length:24},(_,i)=>i+1).filter(n=>!submitted.has(n));const done=Array.from({length:24},(_,i)=>i+1).filter(n=>submitted.has(n));const card=document.createElement('article');card.className='task';card.innerHTML='<div class="task-top"><input class="task-name" aria-label="作業名稱" value="'+esc(task.name)+'" data-task-name="'+index+'"><span class="count '+(done.length===24?'complete':'')+'">'+done.length+'/24 已交</span></div><div class="row-label">未交　點擊號碼登記</div><div class="number-grid">'+pending.map(n=>'<button class="num pending" data-task="'+index+'" data-number="'+n+'" aria-label="'+String(n).padStart(2,'0')+'號未交">'+String(n).padStart(2,'0')+'</button>').join('')+'</div><div class="submitted-area"><div class="row-label">已交　點擊綠色號碼可取消</div><div class="number-grid">'+done.map(n=>'<button class="num done" data-task="'+index+'" data-number="'+n+'" aria-label="'+String(n).padStart(2,'0')+'號已交">'+String(n).padStart(2,'0')+'</button>').join('')+'</div></div><div class="task-footer"><span class="row-label">未交 '+pending.length+' 人</span><button class="reset-one" data-reset="'+index+'">重設本項</button></div>';root.appendChild(card)});}
+  $('homework').addEventListener('input',()=>{currentData.homework=$('homework').value;saveCurrent()});
+  $('notice').addEventListener('input',()=>{currentData.notice=$('notice').value;saveCurrent()});
+  $('taskList').addEventListener('input',e=>{const el=e.target.closest('[data-task-name]');if(!el)return;currentData.tasks[Number(el.dataset.taskName)].name=el.value;saveCurrent()});
+  $('taskList').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.number){const i=Number(btn.dataset.task),n=Number(btn.dataset.number),list=currentData.tasks[i].submitted;currentData.tasks[i].submitted=list.includes(n)?list.filter(x=>Number(x)!==n):[...list,n].sort((a,b)=>a-b);saveCurrent();renderTasks()}else if(btn.dataset.reset!==undefined){const i=Number(btn.dataset.reset);if(confirm('確定重設「'+currentData.tasks[i].name+'」的 24 位繳交狀態？')){currentData.tasks[i].submitted=[];saveCurrent();renderTasks()}}});
+  $('prevDay').addEventListener('click',()=>loadDate(shiftDate(currentDate,-1)));
+  $('todayBtn').addEventListener('click',()=>loadDate(localDateString(new Date())));
+  $('tomorrowBtn').addEventListener('click',()=>loadDate(shiftDate(currentDate,1)));
+  $('datePicker').addEventListener('change',e=>{if(e.target.value)loadDate(e.target.value)});
+  loadDate(currentDate);
+})();
+</script>
+</body>
+</html>

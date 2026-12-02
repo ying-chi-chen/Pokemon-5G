@@ -44,13 +44,13 @@
 <div class="setting-row"><label for="noticeInput">老師提醒</label><textarea id="noticeInput" placeholder="輸入提醒內容" style="grid-column:span 2"></textarea></div>
 <button class="complete-btn" id="completeBtn">✓ 完成｜更新黑板</button><div class="publish-status" id="publishStatus" aria-live="polite"></div></section>
 </section>
-<section class="right-column"><div class="right-head"><h2>👥 作業繳交登記</h2><div class="legend"><span><i class="dot pending-dot"></i>未交</span></div></div><div id="taskList"></div></section>
+<section class="right-column"><div class="right-head"><h2 id="taskHeading">👥 前一天作業繳交登記</h2><div class="legend"><span><i class="dot pending-dot"></i>未交</span></div></div><div id="taskList"></div></section>
 </main>
 <footer class="footer"><strong>繳交狀態說明</strong><span><i class="dot pending-dot"></i>尚未繳交</span><span>點選座號即可標記已繳交；資料儲存在目前使用的瀏覽器裝置，不同裝置不會自動同步。</span></footer>
 <script>
 (function(){
 const KEY='pk5g_homework_daily_v1',OPTIONS=['國語','數學','社會','自行輸入','無'], $=id=>document.getElementById(id), students=Array.from({length:24},(_,i)=>i+1);
-let currentDate=localDateString(new Date()),data=null;
+let currentDate=localDateString(new Date()),data=null,previousData=null;
 function localDateString(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function shiftDate(v,n){const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+n);return localDateString(d)}
 function dateObj(v){return new Date(v+'T12:00:00')}
@@ -62,7 +62,7 @@ if(Array.isArray(raw.tasks))raw.tasks.forEach((t,i)=>{if(i>3||!t)return;let subj
 if(!t.subject&&t.name){const map={'國語習作':'國語','數學習作':'數學','英文作業':'自行輸入','自然習作':'自行輸入'};subject=map[t.name]||'自行輸入';if(subject==='自行輸入')custom=t.name;}
 d.tasks[i]={subject,custom,detail,submitted:Array.isArray(t.submitted)?t.submitted.map(Number).filter(n=>n>=1&&n<=24):[]};});
 d.idiom=raw.idiom||'';d.notice=raw.notice||'';return d}
-function save(){const all=readAll();all[currentDate]=data;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}}
+function save(){const all=readAll();all[currentDate]=data;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}}\nfunction savePrevious(){const all=readAll();all[shiftDate(currentDate,-1)]=previousData;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function subjectName(t){return t.subject==='自行輸入'?(t.custom.trim()||'自訂作業'):t.subject}
 function displayBoard(){const d=dateObj(currentDate);$('dateLabel').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日　'+weekday(currentDate);$('datePicker').value=currentDate;$('boardDate').textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日';$('boardWeekday').textContent=weekday(currentDate);
@@ -70,17 +70,17 @@ const active=data.tasks.map((t,i)=>({t,i})).filter(x=>x.t.subject!=='無');$('bo
 $('boardIdiom').textContent=data.idiom||'尚未設定';$('boardNotice').textContent=data.notice||'目前沒有公告'}
 function renderSettings(){ $('settingRows').innerHTML=data.tasks.map((t,i)=>'<div class="setting-row"><select data-subject="'+i+'" aria-label="第'+(i+1)+'項科目">'+OPTIONS.map(o=>'<option value="'+o+'" '+(t.subject===o?'selected':'')+'>'+o+'</option>').join('')+'</select>'+(t.subject==='自行輸入'?'<input class="custom-subject" data-custom="'+i+'" value="'+esc(t.custom)+'" placeholder="自訂科目名稱">':'<input data-detail="'+i+'" value="'+esc(t.detail)+'" placeholder="'+(t.subject==='無'?'無須填寫':'頁數／作業內容')+'" '+(t.subject==='無'?'disabled':'')+'>')+'</div>').join('');
 $('idiomInput').value=data.idiom;$('noticeInput').value=data.notice}
-function renderTasks(){$('taskList').innerHTML=data.tasks.map((t,i)=>{const name=subjectName(t);if(t.subject==='無')return '<article class="task-card"><div class="task-head"><span class="task-name">'+['①','②','③','④'][i]+' '+name+'</span></div><div class="no-submit">無須繳交</div></article>';
+function renderTasks(){const previousDate=shiftDate(currentDate,-1),pd=dateObj(previousDate);$('taskHeading').textContent='👥 前一天作業繳交登記（'+(pd.getMonth()+1)+'/'+pd.getDate()+'）';$('taskList').innerHTML=previousData.tasks.map((t,i)=>{const name=subjectName(t);if(t.subject==='無')return '<article class="task-card"><div class="task-head"><span class="task-name">'+['①','②','③','④'][i]+' '+name+'</span></div><div class="no-submit">無須繳交</div></article>';
 const done=new Set(t.submitted),pending=students.filter(n=>!done.has(n));return '<article class="task-card"><div class="task-head"><span class="task-name">'+['①','②','③','④'][i]+' '+esc(name)+'</span><span class="count">'+done.size+'/24 已繳交</span><button class="reset" data-reset="'+i+'">重設本項</button></div><div class="student-grid">'+pending.map(n=>'<button class="student pending" data-task="'+i+'" data-number="'+n+'">'+String(n).padStart(2,'0')+'</button>').join('')+'</div></article>'}).join('')}
 function render(){displayBoard();renderSettings();renderTasks()}
-function load(v){save();currentDate=v;data=normalize(readAll()[v]);render()}
+function load(v){save();currentDate=v;const all=readAll();data=normalize(all[v]);previousData=normalize(all[shiftDate(v,-1)]);render()}
 $('settingRows').addEventListener('change',e=>{const s=e.target.closest('[data-subject]');if(s){const i=+s.dataset.subject;data.tasks[i].subject=s.value;if(s.value==='無')data.tasks[i].detail='';renderSettings();renderTasks();save();return}});
 $('settingRows').addEventListener('input',e=>{let el=e.target;if(el.dataset.detail!==undefined)data.tasks[+el.dataset.detail].detail=el.value;if(el.dataset.custom!==undefined)data.tasks[+el.dataset.custom].custom=el.value;save()});
 $('idiomInput').addEventListener('input',e=>{data.idiom=e.target.value;save()});$('noticeInput').addEventListener('input',e=>{data.notice=e.target.value;save()});
 $('completeBtn').addEventListener('click',()=>{displayBoard();$('publishStatus').textContent='✓ 黑板顯示已更新。資料已儲存在此裝置。'});
-$('taskList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.number){const i=+b.dataset.task,n=+b.dataset.number;data.tasks[i].submitted.push(n);data.tasks[i].submitted=[...new Set(data.tasks[i].submitted)].sort((a,b)=>a-b);save();renderTasks()}else if(b.dataset.reset!==undefined){const i=+b.dataset.reset;if(confirm('確定重設「'+subjectName(data.tasks[i])+'」的繳交狀態？')){data.tasks[i].submitted=[];save();renderTasks()}}});
+$('taskList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.number){const i=+b.dataset.task,n=+b.dataset.number;previousData.tasks[i].submitted.push(n);previousData.tasks[i].submitted=[...new Set(previousData.tasks[i].submitted)].sort((a,b)=>a-b);savePrevious();renderTasks()}else if(b.dataset.reset!==undefined){const i=+b.dataset.reset;if(confirm('確定重設「'+subjectName(previousData.tasks[i])+'」的繳交狀態？')){previousData.tasks[i].submitted=[];savePrevious();renderTasks()}}});
 $('prevDay').addEventListener('click',()=>load(shiftDate(currentDate,-1)));$('todayBtn').addEventListener('click',()=>load(localDateString(new Date())));$('tomorrowBtn').addEventListener('click',()=>load(shiftDate(currentDate,1)));$('datePicker').addEventListener('change',e=>{if(e.target.value)load(e.target.value)});
-data=normalize(readAll()[currentDate]);render();
+const initialAll=readAll();data=normalize(initialAll[currentDate]);previousData=normalize(initialAll[shiftDate(currentDate,-1)]);render();
 })();
 </script>
 </body>

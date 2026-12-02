@@ -27,7 +27,7 @@ input[type=date]{border:1px solid #cbd7d8;background:#fff;border-radius:9px;padd
 .tasks-head h2{font-size:clamp(18px,2vw,24px);margin:0;color:#244e70}
 .legend{display:flex;gap:10px;align-items:center;color:#657987;font-size:12px;font-weight:800}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}.dot.pending{background:#dfe4e8}.dot.done{background:#278451}
 .task{background:#fff;border:1px solid #d6dfdf;border-radius:13px;padding:10px 12px;box-shadow:0 3px 9px #29485b0c;display:flex;flex-direction:column;gap:7px;min-width:0}
-.task-top{display:flex;align-items:center;gap:9px}.task-name{min-width:0;flex:1;border:0;border-bottom:1px solid #dce4e4;padding:5px 3px;background:transparent;font-weight:950;color:#244e70;font-size:clamp(14px,1.3vw,17px);outline:none}.task-name:focus{border-bottom-color:#2c7d54}
+.task-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.task-name{min-width:0;flex:1;border:0;border-bottom:1px solid #dce4e4;padding:5px 3px;background:transparent;font-weight:950;color:#244e70;font-size:clamp(14px,1.3vw,17px);outline:none}.task-name:focus{border-bottom-color:#2c7d54}.task-choice{width:100%;padding:9px 10px;border:1px solid #cbd7d8;border-radius:9px;background:#f8fbfc;color:#244e70;font-weight:800}.task-detail{width:100%;padding:8px 10px;border:1px solid #dce4e4;border-radius:8px;color:#244e70;background:#fff}.sync-hint{font-size:12px;color:#d8e8dc;line-height:1.5}
 .count{font-size:12px;white-space:nowrap;font-weight:900;color:#5e7481;background:#f0f3f4;padding:5px 8px;border-radius:20px}.count.complete{color:#17683c;background:#e5f4e9}
 .row-label{font-size:11px;font-weight:900;color:#71818b;letter-spacing:.04em}
 .number-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
@@ -59,7 +59,7 @@ input[type=date]{border:1px solid #cbd7d8;background:#fff;border-radius:9px;padd
 <main class="layout">
   <section class="board">
     <div class="board-head"><h2>✎ 班級電子黑板</h2><div class="board-date" id="boardDate"></div></div>
-    <div class="board-section"><h3>✎ 今日作業</h3><textarea id="homework" placeholder="輸入今天的作業內容，例如：國語習作第 45～47 頁"></textarea></div>
+    <div class="board-section"><h3>✎ 今日作業</h3><textarea id="homework" readonly placeholder="請在右側選擇作業項目，這裡會自動同步顯示"></textarea><div class="sync-hint">由右側作業選單自動同步；請在右側選擇作業類型並補充頁數或範圍。</div></div>
     <div class="board-section"><h3>✎ 班級公告／老師提醒</h3><textarea id="notice" placeholder="輸入班級公告、活動提醒或老師叮嚀"></textarea></div>
     <div class="chalk-note">— 五己班 · 每日學習任務 —</div>
   </section>
@@ -80,21 +80,52 @@ input[type=date]{border:1px solid #cbd7d8;background:#fff;border-radius:9px;padd
   function shiftDate(value,amount){const d=new Date(value+'T12:00:00');d.setDate(d.getDate()+amount);return localDateString(d)}
   function weekday(value){return '星期'+'日一二三四五六'[new Date(value+'T12:00:00').getDay()]}
   function displayDate(value){const d=new Date(value+'T12:00:00');return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日　'+weekday(value)}
-  function blankData(){return {homework:'',notice:'',tasks:DEFAULT_TASKS.map(name=>({name,submitted:[]}))}}
+  const TASK_OPTIONS=['國語習作','國語課本','數學習作','數學課本','英文作業','英文習作','英文單字','自然習作','自然課本','社會習作','社會課本','學習單','考卷','訂正','背誦','閱讀','其他／自訂'];\n  function blankData(){return {homework:'',notice:'',tasks:DEFAULT_TASKS.map(name=>({name,submitted:[]}))}}
   function readAll(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(e){return {}}}
   function saveCurrent(){if(!currentData)return;const all=readAll();all[currentDate]=currentData;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(all));$('saveStatus').textContent='✓ '+currentDate+' 的資料已儲存於此裝置'}catch(e){$('saveStatus').textContent='無法儲存：裝置儲存空間不足'}}
-  function loadDate(value){saveCurrent();currentDate=value;const all=readAll();const saved=all[value];currentData=saved&&Array.isArray(saved.tasks)?saved:blankData();while(currentData.tasks.length<4)currentData.tasks.push({name:DEFAULT_TASKS[currentData.tasks.length],submitted:[]});currentData.tasks=currentData.tasks.slice(0,4).map((t,i)=>({name:typeof t.name==='string'?t.name:DEFAULT_TASKS[i],submitted:Array.isArray(t.submitted)?t.submitted.filter(n=>Number(n)>=1&&Number(n)<=24):[]}));$('datePicker').value=value;$('dateLabel').textContent=displayDate(value);$('boardDate').textContent=displayDate(value);$('homework').value=currentData.homework||'';$('notice').value=currentData.notice||'';renderTasks();$('saveStatus').textContent='資料自動儲存在目前裝置'}
+  function loadDate(value){saveCurrent();currentDate=value;const all=readAll();const saved=all[value];currentData=saved&&Array.isArray(saved.tasks)?saved:blankData();while(currentData.tasks.length<4)currentData.tasks.push({name:DEFAULT_TASKS[currentData.tasks.length],submitted:[]});currentData.tasks=currentData.tasks.slice(0,4).map((t,i)=>({name:typeof t.name==='string'?t.name:DEFAULT_TASKS[i],submitted:Array.isArray(t.submitted)?t.submitted.filter(n=>Number(n)>=1&&Number(n)<=24):[]}));$('datePicker').value=value;$('dateLabel').textContent=displayDate(value);$('boardDate').textContent=displayDate(value);$('homework').value=currentData.homework||currentData.tasks.map((t,i)=>t.name?((i+1)+'. '+t.name):'').filter(Boolean).join('\\n');$('notice').value=currentData.notice||'';renderTasks();$('saveStatus').textContent='資料自動儲存在目前裝置'}
   function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function renderTasks(){const root=$('taskList');root.innerHTML='';currentData.tasks.forEach((task,index)=>{const submitted=new Set(task.submitted.map(Number));const pending=Array.from({length:24},(_,i)=>i+1).filter(n=>!submitted.has(n));const done=Array.from({length:24},(_,i)=>i+1).filter(n=>submitted.has(n));const card=document.createElement('article');card.className='task';card.innerHTML='<div class="task-top"><input class="task-name" aria-label="作業名稱" value="'+esc(task.name)+'" data-task-name="'+index+'"><span class="count '+(done.length===24?'complete':'')+'">'+done.length+'/24 已交</span></div><div class="row-label">未交　點擊號碼登記</div><div class="number-grid">'+pending.map(n=>'<button class="num pending" data-task="'+index+'" data-number="'+n+'" aria-label="'+String(n).padStart(2,'0')+'號未交">'+String(n).padStart(2,'0')+'</button>').join('')+'</div><div class="submitted-area"><div class="row-label">已交　點擊綠色號碼可取消</div><div class="number-grid">'+done.map(n=>'<button class="num done" data-task="'+index+'" data-number="'+n+'" aria-label="'+String(n).padStart(2,'0')+'號已交">'+String(n).padStart(2,'0')+'</button>').join('')+'</div></div><div class="task-footer"><span class="row-label">未交 '+pending.length+' 人</span><button class="reset-one" data-reset="'+index+'">重設本項</button></div>';root.appendChild(card)});}
-  // 將「今日作業」每一行同步到右側四個繳交項目名稱；繳交狀態保留在原項目位置。
-  function syncHomeworkNames(){
-    const lines=$('homework').value.split(/\\r?\\n/).map(line=>line.trim().replace(/^(?:(?:[-*•▪]|\\d+[.、)）]|[（(]\\d+[）)])\\s*/, '')).filter(Boolean);
-    currentData.tasks.forEach((task,index)=>{task.name=lines[index]||'';});
-    renderTasks();
-    saveCurrent();
-    if(lines.length>4)$('saveStatus').textContent='✓ 已同步前 4 行作業；超過 4 項的內容仍保留在今日作業欄';
+  function splitTaskName(name){
+    for(const option of TASK_OPTIONS.filter(x=>x!=='其他／自訂').sort((a,b)=>b.length-a.length)){
+      if(name===option)return {choice:option,detail:''};
+      if(name.startsWith(option+' '))return {choice:option,detail:name.slice(option.length).trim()};
+    }
+    return {choice:'其他／自訂',detail:name||''};
   }
-  $('homework').addEventListener('input',()=>{currentData.homework=$('homework').value;syncHomeworkNames()});
+  function updateHomeworkDisplay(){
+    $('homework').value=currentData.tasks.map((t,i)=>t.name?((i+1)+'. '+t.name):'').filter(Boolean).join('\\n');
+    currentData.homework=$('homework').value;
+  }
+  function renderTasks(){
+    const root=$('taskList');root.innerHTML='';
+    currentData.tasks.forEach((task,index)=>{
+      const submitted=new Set(task.submitted.map(Number));
+      const pending=Array.from({length:24},(_,i)=>i+1).filter(n=>!submitted.has(n));
+      const done=Array.from({length:24},(_,i)=>i+1).filter(n=>submitted.has(n));
+      const parsed=splitTaskName(task.name);
+      const options=['<option value="">請選擇作業類型</option>',...TASK_OPTIONS.map(option=>'<option value="'+esc(option)+'" '+(parsed.choice===option?'selected':'')+'>'+esc(option)+'</option>')].join('');
+      const card=document.createElement('article');card.className='task';
+      card.innerHTML='<div class="task-top"><select class="task-choice" aria-label="選擇第 '+(index+1)+' 項作業類型" data-task-choice="'+index+'">'+options+'</select><span class="count '+(done.length===24?'complete':'')+'">'+done.length+'/24 已交</span><input class="task-detail" aria-label="作業補充內容" placeholder="補充頁數、範圍或自訂作業名稱" value="'+esc(parsed.detail)+'" data-task-detail="'+index+'"></div><div class="row-label">未交　點擊號碼登記</div><div class="number-grid">'+pending.map(n=>'<button class="num pending" data-task="'+index+'" data-number="'+n+'" aria-label="'+String(n).padStart(2,'0')+'號未交">'+String(n).padStart(2,'0')+'</button>').join('')+'</div><div class="submitted-area"><div class="row-label">已交　點擊綠色號碼可取消</div><div class="number-grid">'+done.map(n=>'<button class="num done" data-task="'+index+'" data-number="'+n+'" aria-label="'+String(n).padStart(2,'0')+'號已交">'+String(n).padStart(2,'0')+'</button>').join('')+'</div></div><div class="task-footer"><span class="row-label">未交 '+pending.length+' 人</span><button class="reset-one" data-reset="'+index+'">重設本項</button></div>';
+      root.appendChild(card);
+    });
+  }
+  function syncTaskToHomework(index){
+    const select=$('taskList').querySelector('[data-task-choice="'+index+'"]');
+    const detail=$('taskList').querySelector('[data-task-detail="'+index+'"]');
+    const choice=select?select.value:'';
+    const extra=detail?detail.value.trim():'';
+    currentData.tasks[index].name=choice==='其他／自訂'?extra:(choice?(choice+(extra?' '+extra:'')):'');
+    updateHomeworkDisplay();
+    saveCurrent();
+  }
+  $('taskList').addEventListener('change',e=>{
+    const select=e.target.closest('[data-task-choice]');
+    if(select)syncTaskToHomework(Number(select.dataset.taskChoice));
+  });
+  $('taskList').addEventListener('input',e=>{
+    const detail=e.target.closest('[data-task-detail]');
+    if(detail)syncTaskToHomework(Number(detail.dataset.taskDetail));
+  });
   $('notice').addEventListener('input',()=>{currentData.notice=$('notice').value;saveCurrent()});
   $('taskList').addEventListener('input',e=>{const el=e.target.closest('[data-task-name]');if(!el)return;currentData.tasks[Number(el.dataset.taskName)].name=el.value;saveCurrent()});
   $('taskList').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.number){const i=Number(btn.dataset.task),n=Number(btn.dataset.number),list=currentData.tasks[i].submitted;currentData.tasks[i].submitted=list.includes(n)?list.filter(x=>Number(x)!==n):[...list,n].sort((a,b)=>a-b);saveCurrent();renderTasks()}else if(btn.dataset.reset!==undefined){const i=Number(btn.dataset.reset);if(confirm('確定重設「'+currentData.tasks[i].name+'」的 24 位繳交狀態？')){currentData.tasks[i].submitted=[];saveCurrent();renderTasks()}}});

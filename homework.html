@@ -16,7 +16,7 @@
 .board{background:#24543d;color:#f7f3df;border:3px solid #9fb99d;border-radius:16px;box-shadow:0 5px 14px #183b3020;padding:clamp(16px,2vw,25px);display:flex;flex-direction:column;gap:13px}
 .board-date{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,24px);padding:2px 0 8px;flex-wrap:wrap}.date-big{font-size:clamp(34px,3.6vw,50px);font-weight:1000;line-height:1.18;letter-spacing:.02em;color:#fff}.weekday-big{font-size:clamp(27px,2.8vw,38px);font-weight:950;color:#f5e7a8;line-height:1.3}
 .board-rule{height:1px;background:#a9c1ae}.board h3{font-size:clamp(34px,3.6vw,48px);margin:0;color:#fff;text-align:center;font-weight:1000;letter-spacing:.04em}.homework-list{display:flex;flex-direction:column;gap:10px}.homework-row{display:flex;align-items:baseline;justify-content:flex-start;gap:14px;font-size:clamp(25px,2.7vw,36px);font-weight:950;line-height:1.4}.homework-row .subject{min-width:0}.homework-row .detail{color:#f2f5e9}
-.board-subtitle{font-size:clamp(20px,2vw,25px);font-weight:950;color:#fff}.board-text{font-size:clamp(18px,1.7vw,22px);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#fff}
+.board-subtitle{font-size:clamp(20px,2vw,25px);font-weight:950;color:#fff}.board-text{font-size:clamp(28px,3vw,40px);font-weight:1000;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;color:#fff}
 .settings{background:#fff;border:1px solid #d6dfdf;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 9px #29485b0c}
 .settings h2{font-size:19px;color:#244e70;margin:0}.settings-hint{font-size:12px;color:#74838b;margin-top:-7px}
 .setting-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:8px;align-items:center}.task-setting{display:flex;flex-direction:column;align-items:stretch;gap:7px;background:#f0f2f1;border-radius:9px;padding:10px}.task-setting-top{display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px;align-items:center}.task-setting-top label{font-size:17px;font-weight:950;color:#263d34}.task-setting select,.task-setting input{background:#fff;border-color:#e0e5e2}.meta-setting{grid-template-columns:minmax(105px,.38fr) minmax(0,1fr)}.task-setting input{font-size:16px;padding:10px 11px}.setting-row select,.setting-row input,.settings textarea{width:100%;min-width:0;border:1px solid #cbd7d8;border-radius:8px;padding:9px 10px;background:#fbfdfd;color:#23384a}.setting-row input:focus,.setting-row select:focus,.settings textarea:focus{outline:2px solid #a8cbb2;border-color:#39835a}.settings textarea{resize:vertical;min-height:62px;line-height:1.5}
@@ -38,11 +38,11 @@
 <div class="board-date"><div class="date-big" id="boardDate"></div><div class="weekday-big" id="boardWeekday"></div></div>
 <div class="board-rule"></div><h3>回家作業</h3><div class="homework-list" id="boardHomework"></div>
 <div class="board-rule"></div><div><div class="board-subtitle">🌱 每日成語</div><div class="board-text" id="boardIdiom">尚未設定</div></div>
-<div class="board-rule"></div><div><div class="board-subtitle">📢 老師提醒</div><div class="board-text" id="boardNotice">目前沒有公告</div></div>
+
 </section>
 <section class="settings"><h2>⚙ 回家作業設定</h2><div class="settings-hint">每項一排；可選擇科目、自訂名稱或設定為無。</div><div id="settingRows"></div><hr class="setting-divider">
 <div class="setting-row meta-setting"><label for="idiomInput">每日成語</label><input id="idiomInput" placeholder="輸入今日成語" style="grid-column:span 2"></div>
-<div class="setting-row meta-setting"><label for="noticeInput">老師提醒</label><textarea id="noticeInput" placeholder="輸入提醒內容" style="grid-column:span 2"></textarea></div>
+
 <button class="complete-btn" id="completeBtn">✓ 完成｜更新黑板</button><div class="publish-status" id="publishStatus" aria-live="polite"></div></section>
 </section>
 <section class="right-column"><div class="right-head"><h2 id="taskHeading">👥 前一天作業繳交登記</h2><div class="legend"><span><i class="dot pending-dot"></i>未交</span></div></div><div id="taskList"></div></section>
@@ -50,19 +50,19 @@
 <footer class="footer"><strong>繳交狀態說明</strong><span><i class="dot pending-dot"></i>尚未繳交</span><span>點選座號即可標記已繳交；資料儲存在目前使用的瀏覽器裝置，不同裝置不會自動同步。</span></footer>
 <script>
 (function(){
-const KEY='pk5g_homework_daily_v1',OPTIONS=['國語','數學','社會','自行輸入','無'], $=id=>document.getElementById(id), students=Array.from({length:24},(_,i)=>i+1);
+const KEY='pk5g_homework_daily_v1',OPTIONS=['國習','國卷','甲本','乙本','圈詞','數習','數練','數卷','數8格','無','自行輸入'], $=id=>document.getElementById(id), students=Array.from({length:24},(_,i)=>i+1);
 let currentDate=localDateString(new Date()),data=null,previousData=null;
 function localDateString(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function shiftDate(v,n){const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+n);return localDateString(d)}
 function dateObj(v){return new Date(v+'T12:00:00')}
 function weekday(v){return '星期'+'日一二三四五六'[dateObj(v).getDay()]}
-function blank(){return {tasks:Array.from({length:4},()=>({subject:'無',custom:'',detail:'',submitted:[]})),idiom:'',notice:''}}
+function blank(){return {tasks:Array.from({length:4},()=>({subject:'無',custom:'',detail:'',submitted:[]})),idiom:''}}
 function readAll(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
 function normalize(raw){const d=blank();if(!raw)return d;
 if(Array.isArray(raw.tasks))raw.tasks.forEach((t,i)=>{if(i>3||!t)return;let subject=OPTIONS.includes(t.subject)?t.subject:'無',custom=t.custom||'',detail=t.detail||'';
 if(!t.subject&&t.name){const map={'國語習作':'國語','數學習作':'數學','英文作業':'自行輸入','自然習作':'自行輸入'};subject=map[t.name]||'自行輸入';if(subject==='自行輸入')custom=t.name;}
 d.tasks[i]={subject,custom,detail,submitted:Array.isArray(t.submitted)?t.submitted.map(Number).filter(n=>n>=1&&n<=24):[]};});
-d.idiom=raw.idiom||'';d.notice=raw.notice||'';return d}
+d.idiom=raw.idiom||'';return d}
 function save(){const all=readAll();all[currentDate]=data;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}}
 function savePrevious(){const all=readAll();all[shiftDate(currentDate,-1)]=previousData;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -78,7 +78,7 @@ function render(){displayBoard();renderSettings();renderTasks()}
 function load(v){save();currentDate=v;const all=readAll();data=normalize(all[v]);previousData=normalize(all[shiftDate(v,-1)]);render()}
 $('settingRows').addEventListener('change',e=>{const s=e.target.closest('[data-subject]');if(s){const i=+s.dataset.subject;data.tasks[i].subject=s.value;if(s.value==='無')data.tasks[i].detail='';renderSettings();renderTasks();save();return}});
 $('settingRows').addEventListener('input',e=>{let el=e.target;if(el.dataset.detail!==undefined)data.tasks[+el.dataset.detail].detail=el.value;if(el.dataset.custom!==undefined)data.tasks[+el.dataset.custom].custom=el.value;save()});
-$('idiomInput').addEventListener('input',e=>{data.idiom=e.target.value;save()});$('noticeInput').addEventListener('input',e=>{data.notice=e.target.value;save()});
+$('idiomInput').addEventListener('input',e=>{data.idiom=e.target.value;save()});
 $('completeBtn').addEventListener('click',()=>{displayBoard();$('publishStatus').textContent='✓ 黑板顯示已更新。資料已儲存在此裝置。'});
 $('taskList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.number){const i=+b.dataset.task,n=+b.dataset.number;previousData.tasks[i].submitted.push(n);previousData.tasks[i].submitted=[...new Set(previousData.tasks[i].submitted)].sort((a,b)=>a-b);savePrevious();renderTasks()}else if(b.dataset.reset!==undefined){const i=+b.dataset.reset;if(confirm('確定重設「'+subjectName(previousData.tasks[i])+'」的繳交狀態？')){previousData.tasks[i].submitted=[];savePrevious();renderTasks()}}});
 $('prevDay').addEventListener('click',()=>load(shiftDate(currentDate,-1)));$('todayBtn').addEventListener('click',()=>load(localDateString(new Date())));$('tomorrowBtn').addEventListener('click',()=>load(shiftDate(currentDate,1)));$('datePicker').addEventListener('change',e=>{if(e.target.value)load(e.target.value)});

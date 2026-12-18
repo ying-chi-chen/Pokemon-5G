@@ -1,35 +1,120 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b63"><title>Pokemon-5G｜班級工具中心</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b63"><title>寶可夢｜班級工具中心</title>
 <style>
 :root{--navy:#173b63;--blue:#28658c;--gold:#e8b84e;--cream:#fffaf0;--ink:#27465d;--muted:#668096}*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 5%,#e8f5ff,transparent 32%),linear-gradient(145deg,#d9edff,#eef5df 65%,#f8e8c7);min-height:100vh}.shell{max-width:1200px;margin:auto;padding:20px clamp(12px,3vw,30px) 48px}.header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.orb{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f4d88f);border:2px solid #b88736;box-shadow:0 5px 0 #8b632d;font-size:30px}.brand h1{font-size:clamp(23px,4vw,34px);margin:0;color:var(--navy);letter-spacing:.5px}.brand p{margin:4px 0 0;color:var(--muted);font-weight:700}.back{color:var(--blue);font-weight:800;text-decoration:none;background:#ffffffc9;border:1px solid #c4d9e6;padding:11px 16px;border-radius:14px}.intro{margin:22px 0 18px;padding:22px;border-radius:22px;background:linear-gradient(120deg,#183b63,#28658c);color:#fff;box-shadow:0 12px 26px #193d5d30}.intro h2{margin:0 0 7px;font-size:clamp(22px,3.5vw,30px)}.intro p{margin:0;color:#e5f1fa}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid #bfd1dd;background:#ffffffc9;border-radius:13px;padding:12px 18px;font:inherit;font-weight:900;color:var(--navy);cursor:pointer}.tab.active{background:#ffe29a;border-color:#d6a83e;box-shadow:0 3px 0 #c28d2d}.panel{display:none}.panel.active{display:block}.card{background:#ffffffdf;border:1px solid #d7dfd8;border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 8px 22px #244b6220;margin-bottom:16px}.card h3{margin:0 0 5px;color:var(--navy);font-size:22px}.hint{margin:0 0 18px;color:var(--muted);font-size:14px}.draw-stage{min-height:180px;border:2px dashed #c6d7df;border-radius:18px;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(#fff,#f4f8f7)}.draw-result{font-size:clamp(28px,6vw,46px);font-weight:1000;color:var(--navy)}.draw-sub{color:var(--muted);font-weight:800;margin-top:6px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:13px;padding:13px 20px;font:inherit;font-weight:900;cursor:pointer;background:#ffe08a;color:#684716;box-shadow:0 4px 0 #c18b2c}.btn.primary{background:linear-gradient(#2f82b4,#1e5d8c);color:white;box-shadow:0 4px 0 #17486e}.btn.secondary{background:#edf3f6;color:#35556a;box-shadow:0 3px 0 #c5d3db}.btn:disabled{opacity:.45;cursor:not-allowed}.status{font-weight:800;color:#537187;margin-top:12px}.timer{font-size:clamp(64px,13vw,112px);font-variant-numeric:tabular-nums;font-weight:1000;text-align:center;color:var(--navy);letter-spacing:2px;padding:12px}.timer.done{color:#c34d43}.timer-inputs{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}.timer-inputs label{font-weight:800;color:#506d81}.timer-inputs input{width:86px;padding:12px;border:2px solid #c9d9e1;border-radius:12px;font:inherit;font-size:20px;text-align:center}.presets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.preset{border:1px solid #cbd9e0;background:white;padding:9px 13px;border-radius:11px;font-weight:800;color:#31566f;cursor:pointer}.roster-pool{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.chip{background:#edf4f7;border-radius:20px;padding:6px 10px;font-size:13px;font-weight:800;color:#48677c}.foot{color:#71889a;font-size:12px;text-align:center;margin-top:20px}@media(min-width:800px){.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(hover:hover){.btn:hover,.tab:hover,.preset:hover{filter:brightness(.97);transform:translateY(-1px)}}
-.team-art{width:clamp(76px,15vw,118px);height:clamp(76px,15vw,118px);object-fit:contain;display:block;margin:0 auto 5px;filter:drop-shadow(0 5px 5px #193d5d30)}.team-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px}.chip-art{width:34px;height:34px;object-fit:contain}.team-result-wrap{display:flex;flex-direction:column;align-items:center;gap:5px}.team-result-name{font-size:clamp(24px,5vw,38px);font-weight:1000;color:var(--navy)}</style></head><body><main class="shell">
-<header class="header"><div class="brand"><div class="orb">⚡</div><div><h1>Pokemon-5G 班級工具中心</h1><p>Classroom Quest · 五己專用</p></div></div><a class="back" href="./index.html">⌂ 回首頁</a></header>
+.team-art{width:clamp(76px,15vw,118px);height:clamp(76px,15vw,118px);object-fit:contain;display:block;margin:0 auto 5px;filter:drop-shadow(0 5px 5px #193d5d30)}.team-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px}.chip-art{width:34px;height:34px;object-fit:contain}.team-result-wrap{display:flex;flex-direction:column;align-items:center;gap:5px}.team-result-name{font-size:clamp(24px,5vw,38px);font-weight:1000;color:var(--navy)}.config{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.config label,summary{font-weight:800;color:var(--navy)}#count,#groupNames{border:1px solid #bdd1df;border-radius:10px;padding:10px;font:inherit;color:var(--navy)}#count{width:82px;margin-left:6px}#groupNames{width:100%;display:block;margin:12px 0}details{margin:14px 0}summary{cursor:pointer}#feedback{color:#914524}button:disabled{opacity:.5;cursor:default}.draw-result,.draw-sub,.chip,#order,.brand{overflow-wrap:anywhere;min-width:0}.back{white-space:nowrap}.draw-stage>div{max-width:100%}#order{font-weight:bold;color:var(--navy)}@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:12px 3px}.header{flex-wrap:wrap}.brand h1{font-size:20px}.draw-result{font-size:28px}} </style></head><body><main class="shell">
+<header class="header"><div class="brand"><div class="orb">⚡</div><div><h1>寶可夢 班級工具中心</h1><p>班級寵物花園</p></div></div><a class="back" href="./index.html">⌂ 回首頁</a></header>
 <section class="intro"><h2>今天的課堂任務，從這裡開始！</h2><p>抽籤不重複、隊伍輪流登場，還有一個隨時可用的倒數計時器。</p></section>
-<nav class="tabs" aria-label="工具選單"><button class="tab active" data-tab="student">🎯 學生抽籤</button><button class="tab" data-tab="team">🧩 隊伍抽籤</button><button class="tab" data-tab="timer">⏱️ 倒數計時</button></nav>
-<section class="panel active" id="student"><div class="card"><h3>🎯 全班學生抽籤</h3><p class="hint">24 位學生依序抽出；抽過的學生本輪不會重複，全部抽完才可重新開始。</p><div class="draw-stage" aria-live="polite"><div><div class="draw-result" id="studentResult">準備抽出今天的幸運同學？</div><div class="draw-sub" id="studentSub">尚未抽籤</div></div></div><div class="actions"><button class="btn primary" id="drawStudent">抽出一位學生</button><button class="btn secondary" id="resetStudents">重新開始本輪</button></div><div class="status" id="studentStatus"></div><div class="roster-pool" id="studentPool"></div></div></section>
-<section class="panel" id="team"><div class="card"><h3>🧩 六組寶可夢隊伍抽籤</h3><p class="hint">六組依序抽出，每組本輪只會出現一次；六組抽完後再重置。</p><div class="draw-stage" aria-live="polite"><div><div class="draw-result" id="teamResult">哪一隊先登場？</div><div class="draw-sub" id="teamSub">尚未抽籤</div></div></div><div class="actions"><button class="btn primary" id="drawTeam">抽出一組</button><button class="btn secondary" id="resetTeams">重新開始本輪</button></div><div class="status" id="teamStatus"></div><div class="roster-pool" id="teamPool"></div></div></section>
+<nav class="tabs" aria-label="工具選單"><button class="tab active" data-tab="student">🎯 學生抽籤</button><button class="tab" data-tab="team">🧩 隊伍抽籤</button><button class="tab" data-tab="group">🎲 抽組別</button><button class="tab" data-tab="timer">⏱️ 倒數計時</button></nav>
+<section class="panel active" id="student"><div class="card"><h3>🎯 全班學生抽籤</h3><p class="hint">依班級名單抽籤，同一輪不重複。</p><div class="draw-stage" aria-live="polite"><div><div class="draw-result" id="studentResult">準備抽出今天的幸運同學？</div><div class="draw-sub" id="studentSub">尚未抽籤</div></div></div><div class="actions"><button class="btn primary" id="drawStudent">抽出一位學生</button><button class="btn secondary" id="resetStudents">重新開始本輪</button></div><div class="status" id="studentStatus"></div><div class="roster-pool" id="studentPool"></div></div></section>
+<section class="panel" id="team"><div class="card"><h3>🧩 寶可夢隊伍抽籤</h3><p class="hint">依班級設定抽出有成員的隊伍，同一輪不重複。</p><div class="draw-stage" aria-live="polite"><div><div class="draw-result" id="teamResult">哪一隊先登場？</div><div class="draw-sub" id="teamSub">尚未抽籤</div></div></div><div class="actions"><button class="btn primary" id="drawTeam">抽出一隊</button><button class="btn secondary" id="resetTeams">重新開始本輪</button></div><div class="status" id="teamStatus"></div><div class="roster-pool" id="teamPool"></div></div></section>
+<section class="panel" id="group"><div class="card"><h3>🎲 抽組別</h3><p class="hint">適合座位小組或臨時分組，與寶可夢隊伍分開抽籤。每輪每組只抽一次。</p>
+<div class="config"><label>組數 <input id="count" type="number" inputmode="numeric" min="1" max="60" value="6"></label><button class="btn secondary" id="applyCount">套用組數</button></div>
+<details id="custom"><summary>自訂組名</summary><textarea id="groupNames" rows="5" aria-label="自訂組名" placeholder="每行一組，例如&#10;紅組&#10;藍組&#10;綠組"></textarea><button class="btn secondary" id="applyNames">套用組名</button></details>
+<p id="feedback" role="status"></p>
+<div class="draw-stage" aria-live="polite"><div><div class="draw-result" id="groupResult">哪一組先登場？</div><div class="draw-sub" id="groupSub">尚未抽籤</div></div></div><div class="actions"><button class="btn primary" id="drawGroup">抽出一組</button><button class="btn secondary" id="resetGroups">重新開始本輪</button></div><div class="status" id="groupStatus"></div><div class="roster-pool" id="groupPool"></div><p id="order"></p></div></section>
 <section class="panel" id="timer"><div class="card"><h3>⏱️ 課堂倒數計時器</h3><p class="hint">可自訂時間、暫停／繼續、重設，並使用常用時間快速設定。時間到會發出提示音與畫面提醒。</p><div class="timer-inputs"><label>分鐘 <input id="minutes" type="number" min="0" max="180" value="5"></label><label>秒數 <input id="seconds" type="number" min="0" max="59" value="0"></label></div><div class="presets"><button class="preset" data-sec="60">1 分鐘</button><button class="preset" data-sec="180">3 分鐘</button><button class="preset" data-sec="300">5 分鐘</button><button class="preset" data-sec="600">10 分鐘</button><button class="preset" data-sec="900">15 分鐘</button></div><div class="timer" id="timerDisplay">05:00</div><div class="actions" style="justify-content:center"><button class="btn primary" id="startTimer">開始</button><button class="btn secondary" id="pauseTimer">暫停</button><button class="btn secondary" id="resetTimer">重設</button><button class="btn secondary" id="fullscreenTimer">⛶ 全螢幕</button></div><div class="status" id="timerStatus" style="text-align:center">尚未開始</div></div></section>
-<p class="foot">抽籤結果與計時狀態僅保存在目前瀏覽器；切換裝置或清除瀏覽器資料不會同步。</p>
+<p id="footnote" class="foot">抽籤進度儲存在此瀏覽器。離開此頁會停止計時。</p>
 </main><script>
-const defaultRoster=[["劉桀寧","Benson"],["許紹維","Wayne"],["謝秉祐","Bent"],["洪晟睿","Sage"],["黃祈詠","Oscar"],["陳楷文","Kevin"],["陳一禛","Haftaa"],["趙子慷","Marcus"],["紀浩澤","George"],["韓東峻","Austin"],["陳畇臻","Moony"],["陳彥欣","Amber"],["董宥岑","Yonita"],["蔡佳諭","Judy"],["楊芃羭","Yvonne"],["楊喻婷","Belle"],["黃妍熙","Chloe"],["林侑潔","Angel"],["謝晨蕙","Ella"],["劉以璇","Melody"],["温婕瑀","Sasha"],["陳玫霏","Fia"],["簡辰芸","Joy"],["戴慕恩","Annalisa"]];
-const defaultTeams=[{icon:"🔥",name:"橘隊・噴火龍系",pokemon:"噴火龍",dex:6},{icon:"💧",name:"淺藍隊・水系",pokemon:"呱呱泡蛙",dex:912},{icon:"🍃",name:"綠隊・路卡利歐系",pokemon:"利歐路",dex:447},{icon:"⚡",name:"黃隊・皮卡丘系",pokemon:"皮卡丘",dex:25},{icon:"🤎",name:"褐隊・伊布系",pokemon:"伊布",dex:133},{icon:"👻",name:"紫隊・耿鬼系",pokemon:"耿鬼",dex:94}];
+const defaultTeams=[{icon:"🔥",name:"橘隊・噴火龍系",pokemon:"噴火龍",dex:6},{icon:"💧",name:"淺藍隊・水系",pokemon:"潤水鴨",dex:912},{icon:"🍃",name:"綠隊・路卡利歐系",pokemon:"利歐路",dex:447},{icon:"⚡",name:"黃隊・皮卡丘系",pokemon:"皮卡丘",dex:25},{icon:"🤎",name:"褐隊・伊布系",pokemon:"伊布",dex:133},{icon:"👻",name:"紫隊・耿鬼系",pokemon:"耿鬼",dex:94}];
 function teamArt(t,cls){return '<img class="'+(cls||"team-art")+'" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+t.dex+'.png" alt="'+t.pokemon+'" loading="lazy">'}
-function teamChip(i){const t=defaultTeams[i];return '<span class="chip team-chip">'+teamArt(t,"chip-art")+'<span>'+t.name+'</span></span>'}
-let roster=defaultRoster;try{const saved=JSON.parse(localStorage.getItem("pk5g_roster")||"[]");if(Array.isArray(saved)&&saved.length===24)roster=saved.map((s,i)=>[i===10?defaultRoster[i][0]:(s.name||defaultRoster[i][0]),s.eng||defaultRoster[i][1]])}catch(e){}
-let studentPool=Array.from({length:roster.length},(_,i)=>i),teamPool=Array.from({length:6},(_,i)=>i);
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function draw(kind){const isStudent=kind==="student",pool=isStudent?studentPool:teamPool;if(!pool.length){alert(isStudent?"本輪 24 位學生都已抽完，請重新開始本輪。":"六組都已抽完，請重新開始本輪。");return}const idx=Math.floor(Math.random()*pool.length),picked=pool.splice(idx,1)[0];if(isStudent){const s=roster[picked];studentResult.textContent=s[0];studentSub.textContent="No. "+String(picked+1).padStart(2,"0")+" · "+s[1];studentStatus.textContent="本輪已抽 "+(24-pool.length)+" / 24 位，剩餘 "+pool.length+" 位";studentPoolNode.innerHTML=pool.map(i=>'<span class="chip">'+String(i+1).padStart(2,"0")+' '+roster[i][0]+'</span>').join("")}else{const t=defaultTeams[picked];teamResult.innerHTML='<div class="team-result-wrap">'+teamArt(t)+'<div class="team-result-name">'+t.icon+" "+t.name+'</div></div>';teamSub.textContent="第 "+(6-pool.length)+" 組 · "+t.pokemon+" 登場 · 本輪不重複";teamStatus.textContent="本輪已抽 "+(6-pool.length)+" / 6 組，剩餘 "+pool.length+" 組";teamPoolNode.innerHTML=pool.map(teamChip).join("")}}
-drawStudent.onclick=()=>draw("student");drawTeam.onclick=()=>draw("team");
-resetStudents.onclick=()=>{studentPool=Array.from({length:roster.length},(_,i)=>i);studentResult.textContent="準備抽出今天的幸運同學？";studentSub.textContent="尚未抽籤";studentStatus.textContent="本輪已重置";studentPoolEl()};
-function studentPoolEl(){studentPoolNode.innerHTML=studentPool.map(i=>'<span class="chip">'+String(i+1).padStart(2,"0")+' '+roster[i][0]+'</span>').join("")}
-resetTeams.onclick=()=>{teamPool=Array.from({length:6},(_,i)=>i);teamResult.textContent="哪一隊先登場？";teamSub.textContent="尚未抽籤";teamStatus.textContent="本輪已重置";teamPoolNode.innerHTML=teamPool.map(teamChip).join("")};
-const studentPoolNode=document.getElementById("studentPool"),teamPoolNode=document.getElementById("teamPool");studentPoolEl();teamPoolNode.innerHTML=teamPool.map(i=>'<span class="chip">'+defaultTeams[i].icon+" "+defaultTeams[i].name+'</span>').join("");
+const teams=[
+ {icon:"🔥",name:"橘隊・噴火龍系",evo:[4,5,6,6,6]},
+ {icon:"🦆",name:"淺藍隊・水系",evo:[912,913,914,914,914]},
+ {icon:"🍃",name:"綠隊・路卡利歐系",evo:[447,448,10059,"shiny:448","shiny:10059"]},
+ {icon:"⚡",name:"黃隊・皮卡丘系",evo:[172,25,26,26,26]},
+ {icon:"🤎",name:"褐隊・伊布系",evo:[133,136,134,135,196]},
+ {icon:"👻",name:"紫隊・耿鬼系",evo:[92,93,94,94,94]}
+];
+
+const $=id=>document.getElementById(id),key='pk5g_class_v3',colors=['#fb9874','#70bef5','#7acb93','#ffc454','#c98d5b','#be9bf7'],names=teams.map(t=>t.name),student=i=>({name:'',team:i%6,xp:0}),fresh=originalClass
+const defaultRoster=[["劉桀寧","Benson"],["許紹維","Wayne"],["謝秉祐","Bent"],["洪晟睿","Sage"],["黃祈詠","Oscar"],["陳楷文","Kevin"],["陳一禛","Haftaa"],["趙子慷","Marcus"],["紀浩澤","George"],["韓東峻","Austin"],["陳昀臻","Moony"],["陳彥欣","Amber"],["董宥岑","Yonita"],["蔡佳諭","Judy"],["楊芃羭","Yvonne"],["楊喻婷","Belle"],["黃妍熙","Chloe"],["林侑潔","Angel"],["謝晨蕙","Ella"],["劉以璇","Melody"],["温婕瑀","Sasha"],["陳玫霏","Fia"],["簡辰芸","Joy"],["戴慕恩","Annalisa"]];
+const initial=Array(24).fill(0);
+function legacyValue(k){
+ try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}
+}
+function originalClass(){
+ const roster=legacyValue('pk5g_roster'),scores=legacyValue('pk5g_students')
+ const saved=new Map((Array.isArray(scores)?scores:[]).filter(Boolean).map(s=>[Number(s.id),s]))
+ return {name:'115年五己',step:6,teams:names.slice(),kids:defaultRoster.map(([name,eng],i)=>{
+  const r=Array.isArray(roster)?roster[i]:null
+  let team=Number(r?.teamIndex??i%6),xp=Number(saved.get(i+1)?.xp??initial[i])
+  if(!Number.isFinite(xp))xp=initial[i]
+  if(xp>30)xp=Math.round(xp*.3)
+  return {name:typeof r?.name==='string'?r.name:name,eng:typeof r?.eng==='string'?r.eng:eng,team:Number.isInteger(team)&&team>=0&&team<6?team:i%6,xp:Math.max(0,Math.min(30,Math.round(xp)))}
+ })}
+}
+
+let data=fresh(),filter=-1,historyList=[],draft,timer
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+function valid(d){let str=(x,n)=>typeof x==='string'&&x.length<=n;return d&&str(d.name,30)&&d.name.trim()&&Number.isInteger(d.step)&&d.step>0&&d.step<=999&&Array.isArray(d.teams)&&d.teams.length===6&&d.teams.every(t=>str(t,12)&&t.trim())&&Array.isArray(d.kids)&&d.kids.length>0&&d.kids.length<=60&&d.kids.every(k=>k&&str(k.name,20)&&str(k.eng??"",20)&&typeof k==="object"&&Number.isInteger(k.team)&&k.team>=0&&k.team<6&&Number.isSafeInteger(k.xp)&&k.xp>=0&&k.xp<=d.step*5)}
+
+const kinds=['student','team','group'], prefix=key+'.draw.',numbered=n=>Array.from({length:n},(_,i)=>'第 '+(i+1)+' 組')
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{$('footnote').textContent='無法儲存進度，離開頁面後將重設。'}}
+let groups=read(prefix+'names',numbered(6))
+if(!Array.isArray(groups)||!groups.length||groups.length>60||!groups.every(g=>typeof g==='string'&&g.trim()&&g.length<=30))groups=numbered(6)
+const pools={},used={},titles={student:'準備抽出今天的幸運同學？',team:'哪一隊先登場？',group:'哪一組先登場？'}
+function setup(kind,items){
+ const signature=JSON.stringify(items)
+ pools[kind]=items
+ const old=read(prefix+kind,{})
+ used[kind]=old.signature===signature&&Array.isArray(old.ids)&&old.ids.every(i=>Number.isInteger(i)&&items[i])&&new Set(old.ids).size===old.ids.length?old.ids:[]
+ paint(kind)
+}
+function loadClass(){
+ const d=read(key,fresh())
+ if(!valid(d))return
+ data=d
+ document.querySelector('.brand p').textContent=d.name
+ setup('student',d.kids.map((k,i)=>({name:k.name||'第 '+(i+1)+' 號',sub:'No. '+String(i+1).padStart(2,'0')+(k.eng?' · '+k.eng:''),chip:String(i+1).padStart(2,'0')+' '+(k.name||k.eng||'')})))
+ setup('team',defaultTeams.map((t,i)=>({...t,name:d.teams[i],members:d.kids.map((k,j)=>k.team===i?(j+1)+' 號'+(k.name?' '+k.name:''):'').filter(Boolean)})).filter(t=>t.members.length))
+}
+function loadGroups(){
+ $('count').value=groups.length
+ $('groupNames').value=groups.join('\n')
+ setup('group',groups.map(name=>({name})))
+}
+function paint(k){
+ let items=pools[k],ids=used[k],left=items.filter((v,i)=>!ids.includes(i)),v=items[ids[ids.length-1]],unit=k==='student'?'位':k==='team'?'隊':'組'
+ let result=$(k+'Result'),sub=$(k+'Sub')
+ result.textContent=titles[k];sub.textContent='尚未抽籤'
+ if(v){
+ result.textContent=v.name;sub.textContent=v.sub||'第 '+ids.length+' 次抽出 · 本輪不重複'
+ if(k==='team'){result.innerHTML='<div class="team-result-wrap">'+teamArt(v)+'<div class="team-result-name">'+v.icon+' '+esc(v.name)+'</div></div>';sub.textContent=v.members.join('、')}
+ }
+ $(k+'Status').textContent='本輪已抽 '+ids.length+' / '+items.length+' '+unit+'，剩餘 '+left.length+' '+unit+(left.length?'':'，本輪已抽完')
+ $(k+'Pool').innerHTML=left.map(t=>k==='team'?'<span class="chip team-chip">'+teamArt(t,'chip-art')+esc(t.name)+'</span>':'<span class="chip">'+esc(t.chip||t.name)+'</span>').join('')
+ $('draw'+k[0].toUpperCase()+k.slice(1)).disabled=!left.length
+ if(k==='group')$('order').textContent=ids.length?'出場順序　'+ids.map(i=>items[i].name).join(' → '):''
+}
+function change(k,reset){
+ let list=pools[k],ids=used[k],remaining=list.map((v,i)=>i).filter(i=>!ids.includes(i))
+ if(reset)ids.length=0
+ else if(remaining.length)ids.push(remaining[Math.floor(Math.random()*remaining.length)])
+ write(prefix+k,{signature:JSON.stringify(list),ids});paint(k)
+}
+for(let k of kinds){
+ let cap=k[0].toUpperCase()+k.slice(1)
+ $('draw'+cap).onclick=()=>change(k,false)
+ $('reset'+cap+'s').onclick=()=>change(k,true)
+}
+function applyGroups(a){
+ if(!a.length||a.length>60||new Set(a).size!==a.length||a.some(x=>x.length>30)){$('feedback').textContent='請輸入 1～60 個不重複的組名，每組最多 30 字。';return}
+ groups=a;write(prefix+'names',a);loadGroups();change('group',true);$('custom').open=false;$('feedback').textContent='已套用 '+a.length+' 組，開始新一輪。'
+}
+$('applyCount').onclick=()=>{let n=Number($('count').value);if(!Number.isInteger(n)||n<1||n>60){$('feedback').textContent='組數請填 1～60 的整數。';return}applyGroups(numbered(n))}
+$('applyNames').onclick=()=>applyGroups($('groupNames').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean))
+loadClass();loadGroups()
+function refresh(){loadClass();let a=read(prefix+'names',groups);if(Array.isArray(a)&&a.length&&a.length<=60&&a.every(n=>typeof n==='string'))groups=a;loadGroups()}
+window.addEventListener('storage',e=>{if(e.key===key)loadClass();else if(e.key?.startsWith(prefix))refresh()})
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
 let duration=300,remaining=300,interval=null,endAt=0,paused=true;
 const pad=n=>String(n).padStart(2,"0");function renderTimer(){timerDisplay.textContent=pad(Math.floor(remaining/60))+":"+pad(remaining%60);timerDisplay.classList.toggle("done",remaining===0)}
-function readDuration(){const m=Math.max(0,Math.min(180,Number(minutes.value)||0)),s=Math.max(0,Math.min(59,Number(seconds.value)||0));duration=m*60+s;remaining=duration;renderTimer();timerStatus.textContent="已設定 "+pad(m)+":"+pad(s)}
+function readDuration(){const m=Math.max(0,Math.min(180,Number(minutes.value)||0)),s=Math.max(0,Math.min(59,Number(seconds.value)||0));duration=Math.floor(m)*60+Math.floor(s);remaining=duration;renderTimer();timerStatus.textContent="已設定 "+pad(m)+":"+pad(s)}
 function stopTimer(){if(interval){clearInterval(interval);interval=null}paused=true}
-function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));renderTimer();if(remaining===0){stopTimer();timerStatus.textContent="時間到！";try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.12;o.start();o.stop(c.currentTime+.45)}}catch(e){}if("vibrate" in navigator)navigator.vibrate([200,100,200]);alert("⏰ 時間到！")}}
+function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));renderTimer();if(remaining===0){stopTimer();timerStatus.textContent="時間到！";try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.12;o.start();o.stop(c.currentTime+.45)}}catch(e){}if("vibrate" in navigator)navigator.vibrate([200,100,200]);document.querySelector('[data-tab="timer"]').click()}}
 startTimer.onclick=()=>{if(!paused)return;if(remaining===0)readDuration();if(remaining===0)return;paused=false;endAt=Date.now()+remaining*1000;timerStatus.textContent="倒數中";interval=setInterval(tick,200)};
 pauseTimer.onclick=()=>{if(!paused){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));stopTimer();renderTimer();timerStatus.textContent="已暫停"}};
 resetTimer.onclick=()=>{stopTimer();readDuration();timerStatus.textContent="已重設"};
@@ -37,4 +122,6 @@ minutes.onchange=seconds.onchange=()=>{stopTimer();readDuration()};
 document.querySelectorAll(".preset").forEach(b=>b.onclick=()=>{stopTimer();duration=Number(b.dataset.sec);remaining=duration;minutes.value=Math.floor(duration/60);seconds.value=duration%60;renderTimer();timerStatus.textContent="已快速設定"});
 fullscreenTimer.onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){timerStatus.textContent="此瀏覽器不支援全螢幕"}};
 renderTimer();
+function followTab(){const id=location.hash.slice(1);if(['student','team','group','timer'].includes(id))document.querySelector('[data-tab="'+id+'"]').click()}
+followTab();window.addEventListener('hashchange',followTab)
 </script></body></html>

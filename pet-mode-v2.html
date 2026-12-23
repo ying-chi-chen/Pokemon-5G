@@ -42,9 +42,17 @@ const teams=[
  {icon:"👻",name:"紫隊・耿鬼系",evo:[92,93,94,94,94]}
 ];
 
-const $=id=>document.getElementById(id),key='pk5g_class_v3',colors=['#fb9874','#70bef5','#7acb93','#ffc454','#c98d5b','#be9bf7'],names=teams.map(t=>t.name),student=i=>({name:'',team:i%6,xp:0}),fresh=originalClass
-const defaultRoster=[["劉桀寧","Benson"],["許紹維","Wayne"],["謝秉祐","Bent"],["洪晟睿","Sage"],["黃祈詠","Oscar"],["陳楷文","Kevin"],["陳一禛","Haftaa"],["趙子慷","Marcus"],["紀浩澤","George"],["韓東峻","Austin"],["陳昀臻","Moony"],["陳彥欣","Amber"],["董宥岑","Yonita"],["蔡佳諭","Judy"],["楊芃羭","Yvonne"],["楊喻婷","Belle"],["黃妍熙","Chloe"],["林侑潔","Angel"],["謝晨蕙","Ella"],["劉以璇","Melody"],["温婕瑀","Sasha"],["陳玫霏","Fia"],["簡辰芸","Joy"],["戴慕恩","Annalisa"]];
+const $=id=>document.getElementById(id),key='pk5g_class_v3',colors=['#fb9874','#70bef5','#7acb93','#ffc454','#c98d5b','#be9bf7'],names=teams.map(t=>t.name),student=i=>({name:'',team:i%6,xp:0}),fresh=()=>applyRosterCorrections(originalClass())
+const defaultRoster=[["劉桀寧","Benson"],["許劭維","Wayne"],["謝秉祐","Bent"],["洪晟睿","Sage"],["黃祈詠","Oscar"],["陳楷文","Kevin"],["陳一禛","Haftaa"],["趙子慷","Marcus"],["紀浩澤","George"],["韓東峻","Austin"],["陳畇臻","Moony"],["陳彥欣","Amber"],["董宥岑","Yonita"],["蔡佳諭","Judy"],["楊芃羭","Yvonne"],["楊喻婷","Belle"],["黃妍熙","Chloe"],["林侑潔","Angel"],["謝晨蕙","Ella"],["劉以璇","Melody"],["温婕瑀","Sasha"],["陳玟霏","Fia"],["簡辰芸","Joy"],["戴慕恩","Annalisa"]];
 const initial=[19,14,21,11,17,20,7,16,12,8,13,15,19,11,17,10,17,13,18,8,17,9,14,19];
+function applyRosterCorrections(d){
+ // Match both seat and previous spelling so custom names stay intact.
+ for(const [seat,oldName] of [[2,'許紹維'],[11,'陳昀臻'],[17,'黃姸𤋮'],[17,'黃妍𤋮'],[17,'黃姸熙'],[21,'溫婕瑀'],[22,'陳玫霏']]){
+  const kid=d.kids[seat-1]
+  if(kid?.name===oldName)kid.name=defaultRoster[seat-1][0]
+ }
+ return d
+}
 function legacyValue(k){
  try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}
 }
@@ -63,7 +71,7 @@ function originalClass(){
 let data=fresh(),filter=-1,historyList=[],draft,timer
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 function valid(d){let str=(x,n)=>typeof x==='string'&&x.length<=n;return d&&str(d.name,30)&&d.name.trim()&&Number.isInteger(d.step)&&d.step>0&&d.step<=999&&Array.isArray(d.teams)&&d.teams.length===6&&d.teams.every(t=>str(t,12)&&t.trim())&&Array.isArray(d.kids)&&d.kids.length>0&&d.kids.length<=60&&d.kids.every(k=>k&&str(k.name,20)&&str(k.eng??"",20)&&typeof k==="object"&&Number.isInteger(k.team)&&k.team>=0&&k.team<6&&Number.isSafeInteger(k.xp)&&k.xp>=0&&k.xp<=d.step*5)}
-try{let s=localStorage.getItem(key);if(s){let d=JSON.parse(s);if(!valid(d))throw Error();data=d}}catch{$('warn').textContent='無法讀取儲存資料，請先檢查瀏覽器設定。'}
+try{let s=localStorage.getItem(key);if(s){let d=JSON.parse(s);if(!valid(d))throw Error();data=applyRosterCorrections(d)}}catch{$('warn').textContent='無法讀取儲存資料，請先檢查瀏覽器設定。'}
 function toast(s){$('notice').hidden=false;$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2400)}
 function sprite(id){let shiny=String(id).startsWith("shiny:");let n=shiny?String(id).slice(6):id;return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+(shiny?"shiny/":"")+n+".png"}
 function stageOf(xp){return xp===0?0:Math.min(5,Math.floor(xp/data.step))}function stageText(st){return st===0?"蛋":("Lv."+st+" 進化")}function petHTML(t,stage){let ti=teams.indexOf(t);return stage===0?'<div class="egg-ref team-'+ti+'" title="寶可夢蛋"></div>':'<img loading="lazy" src="'+sprite(t.evo[stage-1])+'" alt="'+t.name+' Lv.'+stage+'">'}
@@ -97,8 +105,8 @@ $('form').onsubmit=e=>{e.preventDefault();if($('paste').value.trim())return aler
 $('reset').onclick=$('resetTop').onclick=resetAll
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='班級寵物花園備份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('upload').onclick=()=>$('file').click()
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>500000)throw Error();let d=JSON.parse(await f.text());if(!valid(d))throw Error();if(confirm('匯入「'+d.name+'」共 '+d.kids.length+' 人，取代目前名單與分數？')){remember();data=d;filter=-1;save();$('dlg').close()}}catch{alert('備份格式不符，資料未變動。')}}
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){let d=JSON.parse(e.newValue);if(valid(d)){data=d;historyList=[];filter=-1;$('resetDialog').close();$('dlg').close();render();toast('已同步其他分頁的變更')}}})
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>500000)throw Error();let d=JSON.parse(await f.text());if(!valid(d))throw Error();if(confirm('匯入「'+d.name+'」共 '+d.kids.length+' 人，取代目前名單與分數？')){remember();data=applyRosterCorrections(d);filter=-1;save();$('dlg').close()}}catch{alert('備份格式不符，資料未變動。')}}
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){let d=JSON.parse(e.newValue);if(valid(d)){data=applyRosterCorrections(d);historyList=[];filter=-1;$('resetDialog').close();$('dlg').close();render();toast('已同步其他分頁的變更')}}})
 
 const modal=$('modal'),modalTitle=$('modalTitle'),reasons=$('reasons')
 let current=0,isPlus=true;function openModal(id,plus){current=id;isPlus=plus;modalTitle.textContent=plus?"選擇加分原因（+1 分）":"選擇扣分原因（−1 分）";reasons.innerHTML=plus?'<button class="reason" onclick="changePoint(1)">📚　1. 100分交功課</button><button class="reason" onclick="changePoint(1)">🪑　2. 靠椅子</button><button class="reason" onclick="changePoint(1)">🔔　3. 鐘響就定位</button><button class="reason" onclick="changePoint(1)">⭐　4. 老師加分</button>':'<button class="reason minusReason" onclick="changePoint(-1)">🪑　1. 未靠椅子</button><button class="reason minusReason" onclick="changePoint(-1)">🔔　2. 鐘響未入座</button><button class="reason minusReason" onclick="changePoint(-1)">🔔　3. 提醒3次</button><button class="reason minusReason" onclick="changePoint(-1)">⚠️　4. 干擾秩序</button>';modal.classList.add("show")}
@@ -153,7 +161,7 @@ if(['index','class-tools'].includes(page)){history.replaceState(null,'',location
 }
 followTool()
 window.addEventListener('hashchange',followTool)
-window.addEventListener('pageshow',e=>{if(e.persisted){try{let d=JSON.parse(localStorage.getItem(key));if(valid(d)&&JSON.stringify(d)!==JSON.stringify(data)){data=d;historyList=[];render()}}catch{}}})
+window.addEventListener('pageshow',e=>{if(e.persisted){try{let d=JSON.parse(localStorage.getItem(key));if(valid(d)&&JSON.stringify(d)!==JSON.stringify(data)){data=applyRosterCorrections(d);historyList=[];render()}}catch{}}})
 </script>
 <script>
 (function updateTaiwanDate(){
